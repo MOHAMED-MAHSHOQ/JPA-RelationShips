@@ -3,6 +3,9 @@ package com.mahshoq.jpamappingsmastery.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
@@ -22,4 +25,8 @@ public class Applicant {
 
     @OneToOne(mappedBy = "applicant",cascade = CascadeType.PERSIST)
     private Resume resume;
+
+    @OneToMany(mappedBy = "applicant",cascade = CascadeType.ALL,orphanRemoval = true)
+    @Builder.Default
+    private List<Project> projects = new ArrayList<>();
 }
